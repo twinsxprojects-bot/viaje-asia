@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaje a Asia 2026–27</title>
+<meta name="description" content="Itinerario compartido: Abu Dabi, Vietnam y Filipinas, 16 dic 2026 – 29 ene 2027">
+<style>
+:root{--bg:#0f1b24;--card:#182a37;--card2:#1e3444;--txt:#eef4f7;--mut:#9db4c0;--acc:#ffb347;--acc2:#3ec6a7;--red:#ff7a6b;--line:#2a4356}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{padding:22px 18px 10px;background:linear-gradient(160deg,#123043,#0f1b24)}
+header h1{font-size:26px;line-height:1.15}
+header p{color:var(--mut);margin-top:6px;font-size:14px}
+.count{display:inline-block;margin-top:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.count b{color:var(--acc)}
+main{padding:14px 14px 6px;max-width:760px;margin:0 auto}
+section{display:none}
+section.on{display:block}
+h2{font-size:19px;margin:14px 2px 10px}
+h3{font-size:15px;color:var(--acc);margin:16px 2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+.day{display:flex;gap:12px}
+.date{min-width:52px;text-align:center;background:var(--card2);border-radius:10px;padding:8px 2px;height:fit-content}
+.date b{display:block;font-size:19px;color:var(--acc)}
+.date span{font-size:11px;color:var(--mut);text-transform:uppercase}
+.day .place{color:var(--acc2);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.day .title{font-weight:700;margin:2px 0 4px}
+.day .detail,.small{color:var(--mut);font-size:14px;line-height:1.45}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.ok{background:#14473b;color:#7fe3c8}.pend{background:#4d3a12;color:#ffd28a}.info{background:#24425c;color:#a9d3f5}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.price{color:var(--acc);font-weight:700;white-space:nowrap}
+label.chk{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:15px;line-height:1.4}
+label.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc2);flex:none}
+label.chk small{display:block;color:var(--mut);font-size:13px}
+label.chk.done span{text-decoration:line-through;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,27,36,.97);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1 0 auto;background:none;border:none;color:var(--mut);font-size:11px;padding:7px 9px;border-radius:10px;cursor:pointer;font-family:inherit}
+nav button b{display:block;font-size:19px;margin-bottom:2px}
+nav button.on{color:var(--acc);background:var(--card2)}
+input[type=number],input[type=text],select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font-size:16px;width:100%;font-family:inherit}
+.btn{background:var(--acc);color:#23160a;border:none;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:10px}.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+.big{font-size:30px;font-weight:800;color:var(--acc)}
+.exp{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.exp button{background:none;border:1px solid var(--line);color:var(--red);border-radius:8px;padding:5px 10px;cursor:pointer}
+.phrase{padding:10px 2px;border-bottom:1px solid var(--line)}
+.phrase:last-child{border-bottom:none}
+.phrase .es{color:var(--mut);font-size:13px}
+.phrase .vi{font-weight:700;font-size:16px}
+.phrase .pr{color:var(--acc2);font-size:14px}
+a{color:#8ecdf5}
+.maps{display:inline-block;margin-top:8px;background:var(--card2);border:1px solid var(--line);color:#8ecdf5;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;text-decoration:none}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin:8px 2px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌏 Viaje a Asia</h1>
+<p>Abu Dabi · Vietnam · Filipinas<br>16 diciembre 2026 – 29 enero 2027 · 2 viajeros</p>
+<span class="count" id="countdown"></span>
+</header>
+<main>
+
+<section id="s-itinerario" class="on">
+<h2>Itinerario día a día</h2>
+<div id="days"></div>
+<p class="note">Plan orientativo: las fechas de vuelos internacionales son fijas; el resto puede ajustarse sobre la marcha.</p>
+</section>
+
+<section id="s-vuelos">
+<h2>Vuelos</h2>
+<div id="flights"></div>
+</section>
+
+<section id="s-hoteles">
+<h2>Hoteles</h2>
+<div id="hotels"></div>
+<p class="note">Precios orientativos por habitación doble para los dos, observados al buscar; pueden variar hasta reservar.</p>
+</section>
+
+<section id="s-pendientes">
+<h2>Pendientes por reservar</h2>
+<div id="tasks"></div>
+</section>
+
+<section id="s-dinero">
+<h2>Mi dinero</h2>
+<p class="note">Este apartado es solo tuyo: tu presupuesto y tus gastos se guardan en tu móvil, no se comparten.</p>
+<div class="card">
+<div class="field"><label>Mi presupuesto total (€)</label>
+<input type="number" id="budget" inputmode="decimal" placeholder="Ej.: 2500"></div>
+<div class="row"><span class="small">Gastado</span><span class="price" id="spent">0 €</span></div>
+<div class="row" style="margin-top:6px"><span class="small">Me queda</span><span class="big" id="left">—</span></div>
+</div>
+<h3>Añadir gasto</h3>
+<div class="card">
+<div class="field"><label>Concepto</label><input type="text" id="exp-name" placeholder="Ej.: cena, tour, bus…"></div>
+<div class="grid2">
+<div class="field"><label>Importe</label><input type="number" id="exp-amount" inputmode="decimal" placeholder="0"></div>
+<div class="field"><label>Moneda</label>
+<select id="exp-cur"><option value="EUR">€ EUR</option><option value="VND">₫ VND</option><option value="PHP">₱ PHP</option></select></div>
+</div>
+<button class="btn" id="exp-add">Añadir gasto</button>
+</div>
+<h3>Mis gastos</h3>
+<div id="exp-list"></div>
+<h3>Conversor rápido</h3>
+<div class="card">
+<div class="grid2">
+<div class="field"><label>Euros (€)</label><input type="number" id="conv-eur" inputmode="decimal" placeholder="10"></div>
+<div class="field"><label>Moneda</label>
+<select id="conv-cur"><option value="VND">₫ Dong (VND)</option><option value="PHP">₱ Peso (PHP)</option></select></div>
+</div>
+<div class="row"><span class="small">Equivale a</span><span class="price" id="conv-out">—</span></div>
+<div class="grid2" style="margin-top:12px">
+<div class="field"><label>Tipo: 1 € = … VND</label><input type="number" id="rate-vnd" inputmode="decimal"></div>
+<div class="field"><label>Tipo: 1 € = … PHP</label><input type="number" id="rate-php" inputmode="decimal"></div>
+</div>
+<p class="note">Tipos orientativos; ajústalos con el cambio real que consigas.</p>
+</div>
+</section>
+
+<section id="s-checklist">
+<h2>Checklist antes de salir</h2>
+<div id="checklist"></div>
+</section>
+
+<section id="s-documentos">
+<h2>Documentos</h2>
+<div id="docs"></div>
+<h3>Emergencias Vietnam</h3>
+<div class="card">
+<div class="row"><span>Emergencias general</span><a href="tel:112">112</a></div>
+<div class="row"><span>Policía</span><a href="tel:113">113</a></div>
+<div class="row"><span>Ambulancia</span><a href="tel:115">115</a></div>
+<div class="row"><span>Embajada de España en Hanói</span><a href="tel:+842437715207">+84 24 3771 5207</a></div>
+</div>
+<p class="note">Formularios de entrada 72 h antes de cada llegada: Vietnam en prearrival.immigration.gov.vn y Filipinas en etravel.gov.ph. Pasaporte válido hasta finales de julio de 2027.</p>
+</section>
+
+<section id="s-frases">
+<h2>Frases en vietnamita</h2>
+<div id="phrases"></div>
+</section>
+
+<section id="s-maleta">
+<h2>Maleta</h2>
+<div id="packing"></div>
+</section>
+
+</main>
+<nav id="nav"></nav>
+
+<script>
+const DAYS=[
+["16","dic","Menorca → Barcelona → Abu Dabi","Empieza el viaje","Vuelo Menorca–Barcelona por la tarde y noche en avión hacia Abu Dabi.","Menorca Airport"],
+["17","dic","Abu Dabi","Llegada y Mezquita Sheikh Zayed","Llegada 07:05. Día tranquilo, hotel Premier Inn Capital Centre. Atardecer en la Gran Mezquita (pase de visitante reservado online; brazos y piernas cubiertos).","Sheikh Zayed Grand Mosque Abu Dhabi"],
+["18","dic","Abu Dabi","Louvre Abu Dhabi y palacios","Louvre desde las 10:00, Qasr Al Hosn por la tarde y Qasr Al Watan con el espectáculo nocturno. Paseo por la Corniche.","Louvre Abu Dhabi"],
+["19","dic","Abu Dabi → Hanói","Manglares y vuelo nocturno","Mañana en Jubail Mangrove Park. Vuelo 20:50 hacia Hanói.","Jubail Mangrove Park Abu Dhabi"],
+["20","dic","Hanói","Llegada a Vietnam","Aterrizaje 06:10. Lago Hoan Kiem, Old Quarter y café de huevo. Día suave para aclimatarse.","Hoan Kiem Lake Hanoi"],
+["21","dic","Hanói","Hanói a fondo","Templo de la Literatura, prisión Hoa Lo, Train Street desde un café en planta alta y tour de comida callejera.","Temple of Literature Hanoi"],
+["22","dic","Bahía de Lan Ha","Crucero con noche a bordo","Noche en barco entre karsts, con menos gente que Ha Long. Kayak / barca de bambú y baño.","Lan Ha Bay Cat Ba"],
+["23","dic","Hanói → Ha Giang","Bus nocturno al norte","Vuelta a Hanói por la tarde y bus cama VIP nocturno a Ha Giang (recogida 21:00–22:00 en Old Quarter).","Hanoi Old Quarter"],
+["24","dic","Ha Giang Loop","Nochebuena en moto (con conductor)","Día 1 del Loop con easy rider local: Quan Ba, Tham Ma, palacio del Rey H'Mong, noche en Dong Van. Cena especial de Nochebuena en el homestay.","Dong Van Ha Giang"],
+["25","dic","Ha Giang Loop","Ma Pi Leng y río Nho Que","Día 2: el paso más espectacular de Vietnam y paseo en barca por el cañón. Habitación privada.","Ma Pi Leng Pass Ha Giang"],
+["26","dic","Ha Giang → Tam Coc","Fin del Loop y bus nocturno","Día 3 del Loop, vuelta a Ha Giang y bus nocturno a Tam Coc (llegada ~04:00).","Ha Giang City"],
+["27","dic","Ninh Binh / Tam Coc","Trang An en barca","Madrugar para Trang An sin colas, bici entre arrozales. Dormir en Tam Coc, no en la ciudad.","Trang An Ninh Binh"],
+["28","dic","Tam Coc → Hue","Hang Mua y tren nocturno","Subida a Hang Mua, pagoda Bich Dong y tren nocturno hacia Hue.","Hang Mua Ninh Binh"],
+["29","dic","Hue","Ciudadela imperial","Ciudadela, tumbas reales y pagoda Thien Mu junto al río Perfume.","Hue Imperial City"],
+["30","dic","Hue → Hoi An","Paso Hai Van","Carretera costera por el paso Hai Van y Montañas de Mármol hasta Hoi An.","Hai Van Pass Da Nang"],
+["31","dic","Hoi An","Fin de año entre farolillos","Casco antiguo, farolillos y Nochevieja. Si quieres traje a medida, encargarlo hoy (24–48 h).","Hoi An Ancient Town"],
+["1","ene","Hoi An","Año Nuevo tranquilo","Playa de An Bang y paseo en barca de cestas de coco.","An Bang Beach Hoi An"],
+["2","ene","Hoi An / Da Nang","My Son o puente del Dragón","Opcional: ruinas de My Son. Por la noche, el puente del Dragón de Da Nang escupe fuego (sábado).","My Son Sanctuary"],
+["3","ene","Da Nang → Ho Chi Minh","Vuelo al sur","Museo de los Vestigios de la Guerra y Palacio de la Reunificación.","War Remnants Museum Ho Chi Minh"],
+["4","ene","Cu Chi","Túneles de Cu Chi","Excursión a los túneles (entrada Ben Duoc, menos masificada). Opción campo de tiro.","Cu Chi Tunnels Ben Duoc"],
+["5","ene","Can Tho (Mekong)","Noche en el delta","Traslado al Mekong y noche en Can Tho.","Can Tho Mekong"],
+["6","ene","Can Tho → Ho Chi Minh","Mercado flotante Cai Rang","Madrugón para el mercado flotante al amanecer y vuelta a Ho Chi Minh.","Cai Rang Floating Market Can Tho"],
+["7","ene","Phu Quoc","Vuelo a la isla","Llegada a Phu Quoc, playa Long Beach y atardecer.","Long Beach Phu Quoc"],
+["8","ene","Phu Quoc","Snorkel en islas An Thoi","Barco y snorkel entre islas del sur; Sao Beach.","An Thoi Islands Phu Quoc"],
+["9","ene","Phu Quoc → Manila","Salto a Filipinas","Vuelo a Manila (pendiente de reservar). Noche cerca del aeropuerto.","Manila Airport"],
+["10","ene","Manila → Cebú → Oslob","Hacia el tiburón ballena","Vuelo a Cebú y traslado al sur hasta Oslob.","Oslob Cebu"],
+["11","ene","Oslob","Snorkel con tiburón ballena","Entrada al agua ~06:00 (30 min). Cascadas Tumalog después.","Oslob Whale Shark Watching"],
+["12","ene","Cebú → El Nido","Cruce a Palawan","Vuelo a Puerto Princesa y furgoneta 5–6 h a El Nido.","El Nido Palawan"],
+["13","ene","El Nido","Tour A: lagunas","Big Lagoon, Secret Lagoon y playas de postal.","Big Lagoon El Nido"],
+["14","ene","El Nido","Día de buceo","Inmersiones en arrecife; bautizo (Discover Scuba) para quien no esté certificado.","El Nido diving Palawan"],
+["15","ene","El Nido","Tour C o playa Nacpan","Día libre de playa o segundo tour de islas.","Nacpan Beach El Nido"],
+["16","ene","Expedición Keelooma","El Nido → Coron (día 1)","Barco de expedición 3 días / 2 noches durmiendo en islas desiertas.","Linapacan Palawan"],
+["17","ene","Expedición Keelooma","Islas Linapacan (día 2)","Playas secretas, arrecifes y snorkel todo el día.","Linapacan Palawan"],
+["18","ene","Coron","Llegada de la expedición","Fin de la expedición en Coron. Tarde libre.","Coron Palawan"],
+["19","ene","Coron","Ultimate Tour","Kayangan Lake, Twin Lagoon y arrecifes.","Kayangan Lake Coron"],
+["20","ene","Coron","Pecios de la II Guerra Mundial","Buceo en pecios para certificados; snorkel sobre el Lusong Gunboat para el resto.","Lusong Gunboat Coron"],
+["21","ene","Coron → Boracay","Vuelo a Boracay","Traslado a la isla de la arena blanca (vía Manila si no hay directo).","White Beach Boracay"],
+["22","ene","Boracay","Playa White Beach","Día de playa y atardecer en vela (paraw).","White Beach Boracay"],
+["23","ene","Boracay","Island hopping","Tour de islas y snorkel.","Boracay Island"],
+["24","ene","Boracay","Día libre","Puka Beach y relax.","Puka Beach Boracay"],
+["25","ene","Boracay","Día colchón","Margen por si el tiempo obliga a mover vuelos.","Boracay Island"],
+["26","ene","Boracay → Hanói","Vuelta a Vietnam","Vuelo Caticlan → Hanói (pendiente; la opción barata llega de madrugada del 27).","Hanoi Old Quarter"],
+["27","ene","Hanói","Último día completo","Compras, café de huevo y despedida del Old Quarter.","Hanoi Old Quarter"],
+["28","ene","Hanói → Abu Dabi","Vuelo de regreso","Día tranquilo, sin excursiones. Vuelo 20:10 a Abu Dabi.","Noi Bai Airport Hanoi"],
+["29","ene","Barcelona → Menorca","Llegada a casa","Aterrizaje en Barcelona 06:55 y vuelo a Menorca a mediodía. Fin del viaje 🎉","Menorca Airport"]
+];
+const FLIGHTS=[
+["Mié 16 dic","Menorca → Barcelona","Vueling · 18:05 → 18:55","ok","Reservado"],
+["Mié 16 dic","Barcelona → Abu Dabi","Etihad EY 114 · 21:50 → 07:05 (+1) · 25 kg + 7 kg cabina","ok","Reservado"],
+["Sáb 19 dic","Abu Dabi → Hanói","Etihad EY 432 · 20:50 → 06:10 (+1)","ok","Reservado"],
+["Dom 3 ene","Da Nang → Ho Chi Minh","Vuelo interno por buscar","pend","Pendiente"],
+["Sáb 9 ene","Phu Quoc → Manila","Opciones vistas ~117–137 €/persona","pend","Pendiente"],
+["Mar 26 ene","Caticlan (Boracay) → Hanói","Opción barata ~116 €/persona llegando 27 ene 01:05","pend","Pendiente"],
+["Jue 28 ene","Hanói → Abu Dabi","Etihad EY 431 · 20:10 → 00:40 (+1)","ok","Reservado"],
+["Vie 29 ene","Abu Dabi → Barcelona","Etihad EY 111 · 02:35 → 06:55","ok","Reservado"],
+["Vie 29 ene","Barcelona → Menorca","Vueling · 12:10 → 13:05","ok","Reservado"]
+];
+const HOTELS=[
+["17–19 dic · Abu Dabi","Premier Inn Capital Centre","2 noches, stopover Etihad","ok","Confirmado","Premier Inn Capital Centre Abu Dhabi"],
+["20–22 dic · Hanói","Old Quarter View Hanoi Hostel","~48 € / 2 noches habitación doble","pend","Sin reservar","Old Quarter View Hanoi Hostel"],
+["22 dic · Lan Ha","Crucero nocturno","Noche a bordo, consulta enviada","pend","En consulta","Lan Ha Bay Cat Ba"],
+["24–25 dic · Ha Giang","Homestays del Loop","Habitación privada incluida en el tour","ok","Incluido","Ha Giang City"],
+["27–28 dic · Tam Coc","Tam Coc Mountain Lake Homestay","~15 € / noche","pend","Sin reservar","Tam Coc Mountain Lake Homestay Ninh Binh"],
+["29–30 dic · Hue","Tam Family Homestay Hue","~11 € / noche","pend","Sin reservar","Tam Family Homestay Hue"],
+["30 dic–3 ene · Hoi An","iHome Hoi An","~74 € / 4 noches","pend","Sin reservar","iHome Hoi An"],
+["3–5 ene · Ho Chi Minh","Prague Hotel (Distrito 1)","~71 € / 2 noches","pend","Sin reservar","Prague Hotel Ho Chi Minh"],
+["5–6 ene · Can Tho","Mekong Silt Ecolodge / Orchid Garden","~39 € / ~10 € noche","pend","Sin reservar","Mekong Silt Ecolodge Can Tho"],
+["7–9 ene · Phu Quoc","Sky Hotel (Long Beach)","~70 € / 2 noches","pend","Sin reservar","Sky Hotel Phu Quoc"],
+["27–28 ene · Hanói","Old Quarter View Hanoi Hostel","~28 € / noche","pend","Sin reservar","Old Quarter View Hanoi Hostel"],
+["10–26 ene · Filipinas","Hoteles por buscar","Oslob, El Nido, Coron y Boracay","pend","Pendiente","El Nido Palawan"]
+];
+const TASKS=[
+["Depósito Ha Giang Loop (30 %)","Tour confirmado 24–26 dic con easy rider y habitación privada. Cancelación con reembolso íntegro hasta el 17 dic."],
+["Crucero Lan Ha 22 dic","Consulta enviada; falta precio final y reserva."],
+["Vuelos internos","Da Nang → Ho Chi Minh (3 ene), Phu Quoc → Manila (9 ene) y Caticlan → Hanói (26 ene)."],
+["Hoteles de Vietnam","Reservar los de la lista, sobre todo Navidad y Fin de Año en Hoi An."],
+["Expedición Keelooma El Nido → Coron","3 días / 2 noches; reservar directo con la compañía."],
+["Buceo en El Nido y Coron","Inmersiones + bautizo Discover Scuba en el mismo centro."],
+["Hoteles y traslados de Filipinas","Oslob, El Nido, Coron y Boracay, 10–26 ene."],
+["Seguro de viaje y eSIM","Sin constancia todavía; contratar antes de salir."],
+["Pase Gran Mezquita Abu Dabi","Reservar online el pase de visitante."],
+["Formularios de entrada","72 h antes: Vietnam y Filipinas (ver Documentos)."]
+];
+const CHECKLIST=[
+["Pasaporte en vigor","Válido hasta finales de julio de 2027."],
+["Formularios de entrada 72 h antes","Vietnam y Filipinas."],
+["Seguro de viaje contratado","Que cubra buceo y moto como pasajero."],
+["eSIM o SIM local","Datos desde el primer día."],
+["Tarjetas de buceo y logbook","Para las inmersiones de El Nido y Coron."],
+["Dinero en efectivo inicial","Dong y pesos para los primeros días; el resto, cajeros."],
+["Adaptador de enchufe","Tipos A/C/F."],
+["Copia digital de documentos","Foto del pasaporte y reservas en el móvil."],
+["Avisar al banco del viaje","Para que no bloqueen la tarjeta."],
+["Check-in online Etihad","48 h antes de cada vuelo."]
+];
+const DOCS=[
+["Pasaporte","Original + foto en el móvil."],
+["Billetes de avión","Etihad y Vueling confirmados; internos cuando se reserven."],
+["Reserva hotel Abu Dabi","Premier Inn Capital Centre, 17–19 dic."],
+["Confirmación Ha Giang Loop","Referencia del tour y datos de recogida."],
+["Seguro de viaje","Póliza y teléfono de asistencia 24 h."],
+["Tarjetas de buceo y logbook","Certificaciones para Filipinas."],
+["Carnet de conducir","Útil como identificación; en Vietnam no vale para conducir moto."]
+];
+const PACKING=[
+["Adaptador de enchufe A/C/F","Vietnam y Filipinas."],
+["eSIM / SIM local","Y batería externa con cables."],
+["Medicación y botiquín básico","Lo imprescindible en cabina."],
+["Repelente de mosquitos y crema solar","Imprescindible en islas y Mekong."],
+["Ropa ligera + chaqueta fina","Hanói y Ha Giang refrescan en diciembre (10–18 °C)."],
+["Calzado cómodo","Para caminar y para el Loop."],
+["Bolsa impermeable (dry bag)","Barcos, kayak y snorkel."],
+["Candado pequeño","Taquillas de hostels y buses."],
+["Tapones y antifaz","Buses nocturnos y tren."],
+["Bañador y toalla de microfibra","Lan Ha, Phu Quoc y Filipinas."]
+];
+const PHRASES=[
+["Saludos",[
+["Hola","Xin chào","sin chao"],["Gracias","Cảm ơn","cam on"],["Por favor","Làm ơn","lam on"],["Perdón / disculpe","Xin lỗi","sin loi"],["Adiós","Tạm biệt","tam biet"],["Sí / No","Vâng / Không","vang / jong"]]],
+["Taxi y direcciones",[
+["¿Cuánto cuesta ir a…?","Đi … bao nhiêu tiền?","di … bao niu tien"],["Pare aquí, por favor","Dừng ở đây","dung o dai"],["A la izquierda / derecha","Rẽ trái / Rẽ phải","re trai / re fai"],["Está lejos?","Có xa không?","co sa jong"],["Aeropuerto","Sân bay","san bai"]]],
+["Hotel",[
+["Tengo una reserva","Tôi có đặt phòng","toi co dat fong"],["¿Hay wifi?","Có wifi không?","co wifi jong"],["La llave, por favor","Cho tôi chìa khóa","cho toi chia jua"],["¿A qué hora es el desayuno?","Mấy giờ ăn sáng?","mai yo an sang"],["Agua caliente","Nước nóng","nuoc nong"]]],
+["Restaurante",[
+["La carta, por favor","Cho tôi thực đơn","cho toi tuk don"],["Sin picante","Không cay","jong cai"],["Sin cilantro","Không rau mùi","jong rau mui"],["Estaba muy rico","Rất ngon","rat ngon"],["La cuenta, por favor","Tính tiền","tin tien"],["Una cerveza","Một bia","mot bia"]]],
+["Compras y regateo",[
+["¿Cuánto cuesta?","Bao nhiêu tiền?","bao niu tien"],["Muy caro","Đắt quá","dat cua"],["¿Me hace descuento?","Giảm giá được không?","yam ya duoc jong"],["Solo estoy mirando","Tôi chỉ xem thôi","toi chi sem toi"],["Me lo quedo","Tôi lấy cái này","toi lai cai nai"]]],
+["Emergencias",[
+["¡Ayuda!","Cứu tôi với!","kiu toi voi"],["Necesito un médico","Tôi cần bác sĩ","toi can bac si"],["Llamen a la policía","Gọi cảnh sát","goi can sat"],["Estoy perdido","Tôi bị lạc","toi bi lac"],["Me duele aquí","Tôi đau ở đây","toi dau o dai"]]]
+];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("viajeAsia:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+set(k,v){try{localStorage.setItem("viajeAsia:"+k,JSON.stringify(v))}catch(e){}}};
+const mapsBtn=q=>`<a class="maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">📍 Abrir en Maps</a>`;
+const fmt=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2})+" €";
+
+$("#days").innerHTML=DAYS.map(d=>`<div class="card day"><div class="date"><b>${d[0]}</b><span>${d[1]}</span></div><div><div class="place">${d[2]}</div><div class="title">${d[3]}</div><div class="detail">${d[4]}</div>${mapsBtn(d[5]||d[2])}</div></div>`).join("");
+$("#flights").innerHTML=FLIGHTS.map(f=>`<div class="card"><div class="row"><b>${f[1]}</b><span class="tag ${f[3]}">${f[4]}</span></div><div class="small">${f[0]} · ${f[2]}</div></div>`).join("");
+$("#hotels").innerHTML=HOTELS.map(h=>`<div class="card"><div class="row"><b>${h[1]}</b><span class="tag ${h[3]}">${h[4]}</span></div><div class="small">${h[0]} · ${h[2]}</div>${mapsBtn(h[5]||h[1])}</div>`).join("");
+$("#tasks").innerHTML=TASKS.map(t=>`<div class="card"><b>${t[0]}</b><div class="small">${t[1]}</div></div>`).join("");
+
+function checkList(el,items,key){
+  const saved=store.get(key,{});
+  el.innerHTML=items.map((it,i)=>`<label class="chk ${saved[i]?"done":""}"><input type="checkbox" data-i="${i}" ${saved[i]?"checked":""}><span>${it[0]}<small>${it[1]}</small></span></label>`).join("");
+  el.querySelectorAll("input").forEach(cb=>cb.addEventListener("change",()=>{
+    const s=store.get(key,{});s[cb.dataset.i]=cb.checked;store.set(key,s);
+    cb.closest("label").classList.toggle("done",cb.checked);
+  }));
+}
+checkList($("#checklist"),CHECKLIST,"checklist");
+checkList($("#docs"),DOCS,"docs");
+checkList($("#packing"),PACKING,"packing");
+
+$("#phrases").innerHTML=PHRASES.map(g=>`<h3>${g[0]}</h3><div class="card">${g[1].map(p=>`<div class="phrase"><div class="es">${p[0]}</div><span class="vi">${p[1]}</span> · <span class="pr">«${p[2]}»</span></div>`).join("")}</div>`).join("");
+
+// Dinero (personal, localStorage)
+let budget=store.get("budget","");
+let expenses=store.get("expenses",[]);
+let rates=store.get("rates",{VND:28045,PHP:69.25});
+$("#budget").value=budget;$("#rate-vnd").value=rates.VND;$("#rate-php").value=rates.PHP;
+function toEur(amount,cur){return cur==="EUR"?amount:amount/(rates[cur]||1)}
+function renderMoney(){
+  const spent=expenses.reduce((s,e)=>s+toEur(e.amount,e.cur),0);
+  $("#spent").textContent=fmt(spent);
+  $("#left").textContent=budget===""||budget===null?"—":fmt(Number(budget)-spent);
+  $("#exp-list").innerHTML=expenses.length?expenses.map((e,i)=>`<div class="card exp"><div><b>${e.name}</b><div class="small">${e.amount.toLocaleString("es-ES")} ${e.cur}${e.cur!=="EUR"?" · "+fmt(toEur(e.amount,e.cur)):""}</div></div><button data-del="${i}">Borrar</button></div>`).join(""):'<p class="note">Todavía no has apuntado gastos.</p>';
+  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
+    expenses.splice(Number(b.dataset.del),1);store.set("expenses",expenses);renderMoney();
+  }));
+}
+$("#budget").addEventListener("input",e=>{budget=e.target.value;store.set("budget",budget);renderMoney()});
+$("#exp-add").addEventListener("click",()=>{
+  const name=$("#exp-name").value.trim()||"Gasto";
+  const amount=Number($("#exp-amount").value);
+  if(!amount||amount<=0)return;
+  expenses.unshift({name,amount,cur:$("#exp-cur").value});
+  store.set("expenses",expenses);
+  $("#exp-name").value="";$("#exp-amount").value="";
+  renderMoney();
+});
+function renderConv(){
+  const eur=Number($("#conv-eur").value),cur=$("#conv-cur").value;
+  $("#conv-out").textContent=eur>0?(eur*rates[cur]).toLocaleString("es-ES",{maximumFractionDigits:0})+" "+(cur==="VND"?"₫":"₱"):"—";
+}
+["conv-eur","conv-cur"].forEach(id=>$("#"+id).addEventListener("input",renderConv));
+$("#rate-vnd").addEventListener("input",e=>{rates.VND=Number(e.target.value)||rates.VND;store.set("rates",rates);renderMoney();renderConv()});
+$("#rate-php").addEventListener("input",e=>{rates.PHP=Number(e.target.value)||rates.PHP;store.set("rates",rates);renderMoney();renderConv()});
+renderMoney();
+
+// Navegación
+const TABS=[["itinerario","🗺️","Itinerario"],["vuelos","✈️","Vuelos"],["hoteles","🏨","Hoteles"],["pendientes","📌","Pendientes"],["dinero","💶","Mi dinero"],["checklist","✅","Checklist"],["documentos","🪪","Docs"],["frases","💬","Frases"],["maleta","🎒","Maleta"]];
+$("#nav").innerHTML=TABS.map((t,i)=>`<button data-t="${t[0]}" class="${i===0?"on":""}"><b>${t[1]}</b>${t[2]}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="s-"+b.dataset.t));
+  window.scrollTo(0,0);
+}));
+
+// Cuenta atrás
+(function(){
+  const start=new Date("2026-12-16T18:05:00+01:00"),now=new Date();
+  const days=Math.ceil((start-now)/864e5);
+  $("#countdown").innerHTML=days>0?`Faltan <b>${days} días</b> para salir ✈️`:days===0?"¡Hoy salimos! ✈️":"¡Ya estamos de viaje! 🌏";
+})();
+</script>
+</body>
+</html>
