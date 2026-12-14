@@ -64,7 +64,7 @@ h3.pais{font-size:19px;color:var(--txt);text-transform:none;letter-spacing:0;mar
 <body>
 <header>
 <h1>🌏 Viaje a Asia</h1>
-<p>Abu Dabi · Vietnam · Filipinas<br>16 diciembre 2026 – 29 enero 2027 · 2 viajeros</p>
+<p>Abu Dabi · Vietnam · Filipinas<br>16 diciembre 2026 – 29 enero 2027 · Peter y Carlos</p>
 <span class="count" id="countdown"></span>
 </header>
 <main>
@@ -82,6 +82,7 @@ h3.pais{font-size:19px;color:var(--txt);text-transform:none;letter-spacing:0;mar
 
 <section id="s-hoteles">
 <h2>Hoteles</h2>
+<div class="card"><b>🛏️ Requisitos de alojamiento (Peter y Carlos)</b><div class="small">2 camas separadas (somos amigos), baño privado, buena puntuación, buen precio y, si es posible, bien ubicado. Vale para hoteles, Airbnb y cualquier alojamiento que miremos.</div></div>
 <div id="hotels"></div>
 <p class="note">Precios orientativos por habitación doble para los dos, observados al buscar; pueden variar hasta reservar.</p>
 </section>
@@ -168,7 +169,7 @@ const DAYS=[
 ["19","dic","Abu Dabi → Hanói","Manglares y vuelo nocturno","Mañana en Jubail Mangrove Park. Vuelo 20:50 hacia Hanói.","Jubail Mangrove Park Abu Dhabi"],
 ["20","dic","Hanói","Llegada a Vietnam","Aterrizaje 06:10. Lago Hoan Kiem, Old Quarter y café de huevo. Día suave para aclimatarse.","Hoan Kiem Lake Hanoi"],
 ["21","dic","Hanói","Hanói a fondo","Templo de la Literatura, prisión Hoa Lo, Train Street desde un café en planta alta y tour de comida callejera.","Temple of Literature Hanoi"],
-["22","dic","Bahía de Lan Ha","Crucero con noche a bordo","Noche en barco entre karsts, con menos gente que Ha Long. Kayak / barca de bambú y baño.","Lan Ha Bay Cat Ba"],
+["22","dic","Bahía de Lan Ha","Crucero con noche a bordo","Noche en barco entre karsts, con menos gente que Ha Long. Kayak / barca de bambú y baño. Consulta enviada a World Mate Travel; falta precio final y reserva.<br>🚢 Opción encontrada por Peter: <b>Amour Cruise</b> — Junior/Senior Twin Suite 28 m², 2 camas individuales separadas, balcón y baño privados. Precios vistos ~284–338 USD por cabina para los dos según vendedor (la web directa dice mejor tarifa y cancelación gratuita hasta 3 días antes). Traslado desde Hanói no incluido (~35 USD/persona i/v en limusina). Sin reservar todavía.<br><a href='https://amourcruise.com/en/booking?check_in=22+Dec+2026&check_out=23+Dec+2026&filter_adult=2&filter_child=0&filter_room=1' target='_blank' rel='noopener'>Reservar / ver Amour Cruise 22–23 dic (2 adultos)</a> · <a href='https://amourcruise.com/' target='_blank' rel='noopener'>amourcruise.com</a>","Lan Ha Bay Cat Ba"],
 ["23","dic","Hanói → Ha Giang","Bus nocturno al norte","Vuelta a Hanói por la tarde y bus cama VIP nocturno a Ha Giang (recogida 21:00–22:00 en Old Quarter).","Hanoi Old Quarter"],
 ["24","dic","Ha Giang Loop","Nochebuena en moto (con conductor)","Día 1 del Loop con easy rider local: Quan Ba, Tham Ma, palacio del Rey H'Mong, noche en Dong Van. Cena especial de Nochebuena en el homestay.","Dong Van Ha Giang"],
 ["25","dic","Ha Giang Loop","Ma Pi Leng y río Nho Que","Día 2: el paso más espectacular de Vietnam y paseo en barca por el cañón. Habitación privada.","Ma Pi Leng Pass Ha Giang"],
@@ -222,7 +223,7 @@ const FLIGHTS=[
 const HOTELS=[
 ["17–19 dic · Abu Dabi","Premier Inn Capital Centre","2 noches, stopover Etihad","ok","Confirmado","Premier Inn Capital Centre Abu Dhabi"],
 ["20–22 dic · Hanói","Old Quarter View Hanoi Hostel","~48 € / 2 noches habitación doble","pend","Sin reservar","Old Quarter View Hanoi Hostel"],
-["22 dic · Lan Ha","Crucero nocturno","Noche a bordo, consulta enviada","pend","En consulta","Lan Ha Bay Cat Ba"],
+["22 dic · Lan Ha","Crucero nocturno (Amour Cruise?)","Noche a bordo, consulta enviada a World Mate Travel.<br>🚢 Opción encontrada por Peter: <b>Amour Cruise</b> — Junior/Senior Twin Suite 28 m², 2 camas individuales separadas, balcón y baño privados. Precios vistos ~284–338 USD por cabina para los dos según vendedor (la web directa dice mejor tarifa y cancelación gratuita hasta 3 días antes). Traslado desde Hanói no incluido (~35 USD/persona i/v en limusina). Sin reservar todavía.<br><a href='https://amourcruise.com/en/booking?check_in=22+Dec+2026&check_out=23+Dec+2026&filter_adult=2&filter_child=0&filter_room=1' target='_blank' rel='noopener'>Reservar / ver Amour Cruise 22–23 dic (2 adultos)</a> · <a href='https://amourcruise.com/' target='_blank' rel='noopener'>amourcruise.com</a>","pend","En consulta","Lan Ha Bay Cat Ba"],
 ["24–25 dic · Ha Giang","Homestays del Loop","Habitación privada incluida en el tour","ok","Incluido","Ha Giang City"],
 ["27–28 dic · Tam Coc","Tam Coc Mountain Lake Homestay","~15 € / noche","pend","Sin reservar","Tam Coc Mountain Lake Homestay Ninh Binh"],
 ["29–30 dic · Hue","Tam Family Homestay Hue","~11 € / noche","pend","Sin reservar","Tam Family Homestay Hue"],
@@ -235,7 +236,7 @@ const HOTELS=[
 ];
 const TASKS=[
 ["Depósito Ha Giang Loop (30 %)","Tour confirmado 24–26 dic con easy rider y habitación privada. Cancelación con reembolso íntegro hasta el 17 dic."],
-["Crucero Lan Ha 22 dic","Consulta enviada; falta precio final y reserva."],
+["Crucero Lan Ha 22 dic","Consulta enviada a World Mate Travel; falta precio final y reserva.<br>🚢 Opción encontrada por Peter: <b>Amour Cruise</b> — Junior/Senior Twin Suite 28 m², 2 camas individuales separadas, balcón y baño privados. Precios vistos ~284–338 USD por cabina para los dos según vendedor (la web directa dice mejor tarifa y cancelación gratuita hasta 3 días antes). Traslado desde Hanói no incluido (~35 USD/persona i/v en limusina). Sin reservar todavía.<br><a href='https://amourcruise.com/en/booking?check_in=22+Dec+2026&check_out=23+Dec+2026&filter_adult=2&filter_child=0&filter_room=1' target='_blank' rel='noopener'>Reservar / ver Amour Cruise 22–23 dic (2 adultos)</a> · <a href='https://amourcruise.com/' target='_blank' rel='noopener'>amourcruise.com</a>"],
 ["Vuelos internos","Da Nang → Ho Chi Minh (3 ene), Phu Quoc → Manila (9 ene) y Caticlan → Hanói (26 ene)."],
 ["Hoteles de Vietnam","Reservar los de la lista, sobre todo Navidad y Fin de Año en Hoi An."],
 ["Expedición Keelooma El Nido → Coron","3 días / 2 noches; reservar directo con la compañía."],
