@@ -104,6 +104,12 @@ h3.pais{font-size:19px;color:var(--txt);text-transform:none;letter-spacing:0;mar
 <div id="tasks"></div>
 </section>
 
+<section id="s-cafeterias">
+<h2>☕ Cafeterías</h2>
+<p class="note">Las cafeterías que Peter ha ido guardando para el viaje, con qué pedir en cada una y cuándo encajan en la ruta.</p>
+<div id="cafes"></div>
+</section>
+
 <section id="s-dinero">
 <h2>Mi dinero</h2>
 <p class="note">Este apartado es solo tuyo: tu presupuesto y tus gastos se guardan en tu móvil, no se comparten.</p>
@@ -310,6 +316,12 @@ $("#days").innerHTML=DAYS.map(d=>`<div class="card day"><div class="date"><b>${d
 $("#flights").innerHTML=FLIGHTS.map(f=>`<div class="card"><div class="row"><b>${f[1]}</b><span class="tag ${f[3]}">${f[4]}</span></div><div class="small">${f[0]} · ${f[2]}</div></div>`).join("");
 $("#hotels").innerHTML=HOTELS.map(h=>`<div class="card"><div class="row"><b>${h[1]}</b><span class="tag ${h[3]}">${h[4]}</span></div><div class="small">${h[0]} · ${h[2]}</div>${mapsBtn(h[5]||h[1])}</div>`).join("");
 $("#tasks").innerHTML=TASKS.map(t=>`<div class="card"><b>${t[0]}</b><div class="small">${t[1]}</div></div>`).join("");
+const CAFES=[
+["Café Giảng","Hanói","Café con huevo, el original: yema batida con leche condensada sobre café vietnamita, servido caliente en taza dentro de un cuenco de agua caliente.","39 Nguyễn Hữu Huân, Hanói","20–21/12, en los días de Hanói","Café Giảng 39 Nguyễn Hữu Huân Hanoi",""],
+["Vườn Thiên Giới","Ho Chi Minh","Cafetería-jardín con cascada en Thủ Đức: café entre plantas y agua, para una pausa tranquila lejos del centro.","Thủ Đức, Ho Chi Minh","3–4/1, en los días de Ho Chi Minh","Vườn Thiên Giới Thủ Đức Ho Chi Minh",""],
+["Uncle Huan Coffee & Bistro","Hội An","Café de huevo y café salado, con un árbol dibujado en la espuma.","675 Hai Bà Trưng, Hội An","30/12–2/1, en los días de Hội An","Uncle Huan Coffee 675 Hai Bà Trưng Hội An","https://unclehuancoffee.com/locations"]
+];
+$("#cafes").innerHTML=CAFES.map(c=>`<div class="card"><div class="row"><b>${c[0]}</b><span class="tag info">${c[1]}</span></div><div class="small" style="margin-top:6px">☕ <b>Qué pedir:</b> ${c[2]}</div><div class="small">📍 ${c[3]}</div><div class="small">🗓️ Encaja: ${c[4]}</div>${mapsBtn(c[5])}${c[6]?` <a class="maps" href="${c[6]}" target="_blank" rel="noopener">🌐 Web</a>`:""}</div>`).join("");
 
 function checkList(el,items,key){
   const saved=store.get(key,{});
@@ -373,7 +385,7 @@ $("#rate-php").addEventListener("input",e=>{rates.PHP=Number(e.target.value)||ra
 renderMoney();
 
 // Navegación
-const TABS=[["itinerario","🗺️","Itinerario"],["vuelos","✈️","Vuelos"],["hoteles","🏨","Hoteles"],["pendientes","📌","Pendientes"],["dinero","💶","Mi dinero"],["checklist","✅","Checklist"],["documentos","🪪","Docs"],["frases","💬","Frases"],["maleta","🎒","Maleta"]];
+const TABS=[["itinerario","🗺️","Itinerario"],["vuelos","✈️","Vuelos"],["hoteles","🏨","Hoteles"],["pendientes","📌","Pendientes"],["cafeterias","☕","Cafeterías"],["dinero","💶","Mi dinero"],["checklist","✅","Checklist"],["documentos","🪪","Docs"],["frases","💬","Frases"],["maleta","🎒","Maleta"]];
 $("#nav").innerHTML=TABS.map((t,i)=>`<button data-t="${t[0]}" class="${i===0?"on":""}"><b>${t[1]}</b>${t[2]}</button>`).join("");
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
